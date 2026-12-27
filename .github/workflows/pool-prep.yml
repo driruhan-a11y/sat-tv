@@ -1,0 +1,45 @@
+name: Havuz Hazırlama (EPG + Logo)
+
+# SAT TV havuzundaki M3U listeleri için EPG ve logo paketini hazırlar.
+# Betik: pool-prep/prep.py  ->  Çıktılar: pool/ (epg.json.gz, logos.zip, index.json)
+# Bu dosya deponun .github/workflows/ klasöründe durmalıdır.
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # 3 saatte bir
+  workflow_dispatch:          # elle tetikleme
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pool-prep
+  cancel-in-progress: false
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paketi hazırla
+        run: python3 pool-prep/prep.py --out pool
+
+      - name: Değişiklik varsa commit et
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pool/
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok, commit atlanıyor."
+          else
+            git commit -m "Havuz paketi güncellendi ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push
+          fi
