@@ -34,7 +34,7 @@ on:
   workflow_dispatch:
 
 env:
-  BOT_POST_URL: https://api.npoint.io/1d8fbfc3e3fdc9ce5b25
+  BOT_POST_URL: https://api.npoint.io/bdbd97a12f798b69f930
 
 permissions:
   contents: write
