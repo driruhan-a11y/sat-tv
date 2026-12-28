@@ -373,11 +373,11 @@ def main(argv=None):
                 text = raw.decode("utf-8", errors="replace")
                 epg_urls, channels = parse_m3u(text)
                 stat["channels"] = len(channels)
-        stat["epg_urls"] = epg_urls
-              list_logos = {c["logo"] for c in channels if c["logo"]}
+                stat["epg_urls"] = epg_urls
+                  list_logos = {c["logo"] for c in channels if c["logo"]}
               stat["logos"] = len(list_logos)
-      logo_urls |= list_logos
-                entry["logo_urls"] = list_logos
+              logo_urls |= list_logos
+                        entry["logo_urls"] = list_logos
 
                 wanted = {c["key"] for c in channels if c["key"]}
                 merged = {}
