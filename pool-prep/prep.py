@@ -374,8 +374,8 @@ def main(argv=None):
                 epg_urls, channels = parse_m3u(text)
                 stat["channels"] = len(channels)
                 stat["epg_urls"] = epg_urls
-                  list_logos = {c["logo"] for c in channels if c["logo"]}
-              stat["logos"] = len(list_logos)
+                list_logos = {c["logo"] for c in channels if c["logo"]}
+                stat["logos"] = len(list_logos)
                 logo_urls |= list_logos
                 entry["logo_urls"] = list_logos
 
@@ -505,12 +505,7 @@ def main(argv=None):
     }
     with open(os.path.join(args.out, "index.json"), "w", encoding="utf-8") as fh:
         json.dump(index, fh, ensure_ascii=False, indent=1)
-    # Havuz defterinin GitHub kopyası: uygulama havuz listesini buradan okur
-    # (kutu = npoint girdilerinin aynası; yazma hâlâ kutuya, hazırlık buraya işler).
-    pool_reg = {"lists": [{"name": e.get("name", ""), "url": e.get("url", "")} for e in lists]}
-    with open(os.path.join(args.out, "pool.json"), "w", encoding="utf-8") as fh:
-        json.dump(pool_reg, fh, ensure_ascii=False, indent=1)
-    log("index.json + pool.json yazıldı. Bitti.")
+    log("index.json yazıldı. Bitti.")
     return 0
 
 
