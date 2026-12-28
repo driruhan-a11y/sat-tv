@@ -19,10 +19,21 @@ Kurallar:
   - Kürtçe kanallar ÖZELLİKLE aranır (Kürtçe/Kurmanci içerikli adlar:
     Kurdistan, Zagros, Rudaw vb.); aynı sınamadan geçerler ve raporda
     ayrıca sayılırlar.
-  - İçerik filtresi YOKTUR; tek eleme ölü (açılmayan) adreslerdir.
-  - TEK içerik kuralı: +18 / yetişkin kanallar Bot grubuna GİRMEZ.
+  - İÇERİK FİLTRESİ (kullanıcı şartnamesi, 2026-12-28): Bot listesine
+    YALNIZ gerçek canlı TV kanalları girer. Şunlar elenir: test/fixture/
+    örnek/demo kayıtları, VOD (film/dizi; ENDLIST'li kısa listeler),
+    podcastler, RADYO ve ses-only yayınlar (aşağıdaki İÇERİK FİLTRESİ
+    bölümü). Sınama da SIKI'dır: liste açılışı yetmez, ilk medya
+    parçasının gerçekten inmesi ve makul olması gerekir.
+  - +18 kuralı: yetişkin kanallar Bot gruplarına GİRMEZ.
     Yetişkin/XXX diye işaretli kategoriler ve adı açıkça yetişkin
     içeriği olan kanallar elenir (aşağıdaki ADULT denetimi).
+  - ÜLKE KATEGORİLERİ: Bot kayıtları tek grupta toplanmaz; her kayıt
+    ülkesine göre ayrı kategoriye girer: "Bot TR", "Bot DE", ...
+    Ülkesi çözülemeyenler "Bot INT" grubundadır.
+  - ARAMA ülke ülkedir ve İKİ DİLDE yapılır: İngilizce + o ülkenin
+    kendi dili (aşağıdaki COUNTRY_SEARCH). Kanal adları kendi
+    dilinde/alfabesinde aynen korunur.
   - Ülke/kanal eşlemesi çok dillidir: ülke adları Türkçe / İngilizce /
     yerel dilde ve yerel alfabede (örn. Rusya = Russia = Россия) aynı
     ülkeye bağlanır. Kanal adlarındaki yerel alfabe (Kiril, Arap,
@@ -76,6 +87,74 @@ GH_TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 SEARCH_QUERIES = ["iptv playlist", "iptv m3u", "iptv channels",
                   "iptv list", "iptv streams",
                   "kurdish iptv", "kurdistan iptv m3u"]
+
+# Ülke ülke arama (kullanıcı şartnamesi): her ülke için İKİ sorgu —
+# biri İngilizce, biri o ülkenin KENDİ DİLİNDE. Kanal adları kendi
+# dilinde/alfabesinde aynen kalır; buradaki terimler yalnız depo
+# bulmak içindir.
+COUNTRY_SEARCH = {
+    "TR": ["turkey iptv", "türk iptv kanalları"],
+    "DE": ["germany iptv", "deutsche iptv kanäle"],
+    "FR": ["france iptv", "chaînes iptv françaises"],
+    "ES": ["spain iptv", "canales iptv españoles"],
+    "IT": ["italy iptv", "canali iptv italiani"],
+    "PT": ["portugal iptv", "canais iptv portugueses"],
+    "NL": ["netherlands iptv", "nederlandse iptv zenders"],
+    "BE": ["belgium iptv", "belgische iptv zenders"],
+    "AT": ["austria iptv", "österreichische iptv sender"],
+    "CH": ["switzerland iptv", "schweizer iptv sender"],
+    "PL": ["poland iptv", "polskie kanały iptv"],
+    "CZ": ["czech iptv", "české iptv kanály"],
+    "SK": ["slovakia iptv", "slovenské iptv kanály"],
+    "HU": ["hungary iptv", "magyar iptv csatornák"],
+    "RO": ["romania iptv", "canale iptv românești"],
+    "BG": ["bulgaria iptv", "български iptv канали"],
+    "GR": ["greece iptv", "ελληνικά iptv κανάλια"],
+    "HR": ["croatia iptv", "hrvatski iptv kanali"],
+    "RS": ["serbia iptv", "srpski iptv kanali"],
+    "BA": ["bosnia iptv", "bosanski iptv kanali"],
+    "AL": ["albania iptv", "kanale iptv shqiptare"],
+    "MK": ["macedonia iptv", "македонски iptv канали"],
+    "ME": ["montenegro iptv", "crnogorski iptv kanali"],
+    "SI": ["slovenia iptv", "slovenski iptv kanali"],
+    "RU": ["russia iptv", "русские iptv каналы"],
+    "UA": ["ukraine iptv", "українські iptv канали"],
+    "SE": ["sweden iptv", "svenska iptv kanaler"],
+    "NO": ["norway iptv", "norske iptv kanaler"],
+    "DK": ["denmark iptv", "danske iptv kanaler"],
+    "FI": ["finland iptv", "suomalaiset iptv kanavat"],
+    "AZ": ["azerbaijan iptv", "azərbaycan iptv kanalları"],
+    "GE": ["georgia iptv", "ქართული iptv არხები"],
+    "AM": ["armenia iptv", "հայկական iptv ալիքներ"],
+    "IR": ["iran iptv", "کانال های iptv ایرانی"],
+    "EG": ["egypt iptv", "قنوات iptv مصرية"],
+    "SA": ["saudi iptv", "قنوات iptv سعودية"],
+    "AE": ["emirates iptv", "قنوات iptv إماراتية"],
+    "IQ": ["iraq iptv", "قنوات iptv عراقية"],
+    "IL": ["israel iptv", "ערוצי iptv ישראל"],
+    "IN": ["india iptv", "भारतीय iptv चैनल"],
+    "PK": ["pakistan iptv", "پاکستانی iptv چینلز"],
+    "BD": ["bangladesh iptv", "বাংলাদেশি iptv চ্যানেল"],
+    "ID": ["indonesia iptv", "saluran iptv indonesia"],
+    "MY": ["malaysia iptv", "saluran iptv malaysia"],
+    "TH": ["thailand iptv", "ช่อง iptv ไทย"],
+    "VN": ["vietnam iptv", "kênh iptv việt nam"],
+    "PH": ["philippines iptv", "mga channel ng iptv pilipinas"],
+    "CN": ["china iptv", "中国 iptv 频道"],
+    "TW": ["taiwan iptv", "台灣 iptv 頻道"],
+    "JP": ["japan iptv", "日本のiptvチャンネル"],
+    "KR": ["korea iptv", "한국 iptv 채널"],
+    "BR": ["brazil iptv", "canais iptv brasileiros"],
+    "MX": ["mexico iptv", "canales iptv mexicanos"],
+    "AR": ["argentina iptv", "canales iptv argentinos"],
+    "CO": ["colombia iptv", "canales iptv colombianos"],
+    "CL": ["chile iptv", "canales iptv chilenos"],
+    "PE": ["peru iptv", "canales iptv peruanos"],
+    "US": ["usa iptv", "american iptv channels"],
+    "GB": ["uk iptv", "british iptv channels"],
+    "CA": ["canada iptv", "canadian iptv channels"],
+    "AU": ["australia iptv", "australian iptv channels"],
+}
 MAX_REPOS = 35               # taranacak depo üst sınırı
 MAX_FILES_PER_REPO = 60
 MAX_FILE_BYTES = 10_000_000
@@ -123,6 +202,77 @@ KURD_RE = re.compile(
 def is_kurdish(group, name):
     text = f"{group or ''} {name or ''}"
     return bool(KURD_RE.search(text))
+
+
+# ------------------------------------------------------- içerik filtresi
+# Kullanıcı şartnamesi (2026-12-28): Bot listesine YALNIZ gerçek canlı
+# TV kanalları girer. Aşağıdaki kayıt düzeyi eleme; liste düzeyi
+# (ENDLIST/VOD, ses-only varyant, parça denetimi) test_stream içindedir.
+
+# Depo içi dosya yolu ipuçları: test/fixture/sample/demo dosyaları ve
+# VOD arşiv klasörleri (movies/series/vod ...) hiç indirilmez.
+TEST_PATH_RE = re.compile(
+    r"(?i)(^|[/._\-])(test|tests|testing|fixture|fixtures|sample|samples"
+    r"|demo|demos)([/._\-]|$)")
+VOD_PATH_RE = re.compile(
+    r"(?i)(^|[/._\-])(vod|movies?|series|serials?|films?|diziler|filmler)"
+    r"([/._\-]|$)")
+
+# Kanal adı ipuçları: bilinen test içerikleri + test/sample/demo işaretleri.
+# (Not: "America's Test Kitchen" gibi gerçek adlar elenmesin diye çıplak
+# "test" sözcüğü tek başına yetmez; kalıplar aşağıdakilerle sınırlıdır.)
+TEST_NAME_RE = re.compile(
+    r"(?i)(\bbig\s*buck\s*bunny|\bmux\s*test|\bhls\s*test|\btest\s*(stream"
+    r"|channel|kanal|tv|signal|pattern|card|yay[ıi]n)|\btest\s*\d"
+    r"|\bfixture\b|\bsample\b|\bdemo\b|^\s*test\b)")
+TEST_ID_RE = re.compile(r"(?i)(^test([.\-_]|$)|[.\-_]test[.\-_]|[.\-_]test$)")
+
+PODCAST_RE = re.compile(r"(?i)(podcast|подкаст)")
+
+# Radyo / ses-only ipuçları: ad ya da grupta radio/radyo/fm (ve başlıca
+# dillerde karşılıkları), bit hızı son eki (örn. "·128k"), ses dosyası
+# uzantılı ya da icecast/shoutcast/zeno adresleri.
+RADIO_NAME_RE = re.compile(
+    r"(?i)(\bradio\b|\bradyo\b|\bfm\b|(?<![а-яё])радио(?![а-яё])"
+    r"|راديو|رادیو|电台|廣播|广播)")
+RADIO_BITRATE_RE = re.compile(r"(?i)(·\s*\d{2,3}\s*k\b|\b\d{2,3}\s*kbps\b)")
+RADIO_URL_RE = re.compile(
+    r"(?i)(icecast|shoutcast|zeno\.fm|/listen/"
+    r"|\.(mp3|aac|m4a|ogg|opus)($|\?))")
+
+# VOD ipuçları: grup adı film/dizi arşivi ise; ad bölüm/bölüm kodu
+# (S01E02) ya da parantez içinde yıl taşıyorsa (film kayıtları).
+VOD_GROUP_RE = re.compile(
+    r"(?i)\b(vod|video on demand|movies?|films?|series|tv shows"
+    r"|diziler|filmler)\b")
+VOD_NAME_RE = re.compile(
+    r"(?i)(S\d{1,2}E\d{1,2}\b|\(\s*(?:19|20)\d{2}\s*\)|\bVOD\b)")
+
+
+def content_filter_reason(entry):
+    """Kayıt içerik filtresinden geçemezse eleme türünü döndürür.
+
+    Dönüş: "test" | "podcast" | "radyo" | "vod" | None (geçer).
+    Sıra, rapor kırılımında tek türe saymak içindir.
+    """
+    name = entry.get("name") or ""
+    group = entry.get("group") or ""
+    url = entry.get("url") or ""
+    tvg_id = entry.get("tvg_id") or ""
+    path = entry.get("path") or ""
+    text = f"{group} {name}"
+    if (path and TEST_PATH_RE.search(path)) \
+            or TEST_NAME_RE.search(name) or TEST_ID_RE.search(tvg_id):
+        return "test"
+    if PODCAST_RE.search(text):
+        return "podcast"
+    if RADIO_NAME_RE.search(text) or RADIO_BITRATE_RE.search(name) \
+            or RADIO_URL_RE.search(url):
+        return "radyo"
+    if VOD_GROUP_RE.search(group) or VOD_NAME_RE.search(name) \
+            or (path and VOD_PATH_RE.search(path)):
+        return "vod"
+    return None
 
 
 # ------------------------------------------------- çok dilli ülke eşlemesi
@@ -383,7 +533,8 @@ def strip_bot_group(text):
             block = [raw]
             attrs = dict(ATTR_RE.findall(line))
             group = (attrs.get("group-title") or "").strip().casefold()
-            block_is_bot = group == "bot"
+            # "Bot" (eski) ve "Bot TR" gibi ülke kategorilerinin hepsi.
+            block_is_bot = group == "bot" or group.startswith("bot ")
         elif block and line.startswith("#"):
             block.append(raw)          # #EXTVLCOPT vb. kayıt satırları
         elif block:
@@ -424,8 +575,14 @@ def discover_repos(months=3, max_repos=MAX_REPOS):
     since = (datetime.now(timezone.utc) - timedelta(days=30 * months)
              ).strftime("%Y-%m-%d")
     found = {}
-    for q in SEARCH_QUERIES:
-        for page in (1, 2):
+    # Genel + Kürtçe sorgular 2 sayfa; ülke sorguları (İngilizce + kendi
+    # dili) 1 sayfa — ülke ülke arama, şişirmeden.
+    queries = [(q, (1, 2)) for q in SEARCH_QUERIES]
+    for pair in COUNTRY_SEARCH.values():
+        for q in pair:
+            queries.append((q, (1,)))
+    for q, pages in queries:
+        for page in pages:
             query = urllib.parse.quote(f"{q} pushed:>{since}")
             url = (f"{GH_API}/search/repositories?q={query}"
                    f"&sort=updated&order=desc&per_page=20&page={page}")
@@ -477,9 +634,13 @@ def scan_repo(repo):
             continue
         path = node.get("path", "")
         low = path.casefold()
-        if (low.endswith(".m3u") or low.endswith(".m3u8")) \
-                and (node.get("size") or 0) <= MAX_FILE_BYTES:
-            paths.append(path)
+        if not ((low.endswith(".m3u") or low.endswith(".m3u8"))
+                and (node.get("size") or 0) <= MAX_FILE_BYTES):
+            continue
+        # Test/fixture dosyaları ve VOD arşiv klasörleri hiç indirilmez.
+        if TEST_PATH_RE.search(path) or VOD_PATH_RE.search(path):
+            continue
+        paths.append(path)
     paths = paths[:MAX_FILES_PER_REPO]
     entries = []
     used_files = 0
@@ -498,6 +659,7 @@ def scan_repo(repo):
             e["cc"] = country_of(e["tvg_id"]) or hint_cc or "INT"
             e["cc_hint"] = path if (not country_of(e["tvg_id"]) and hint_cc) else ""
             e["source"] = full
+            e["path"] = path
             entries.append(e)
     return entries, used_files, ""
 
@@ -508,10 +670,12 @@ _PREFIX_RE = re.compile(r"^([A-Z]{2,3}):\s+")
 
 
 def _previous_from_m3u(text, source_label):
-    """Önceki Bot kayıtlarını (group-title="Bot") geri yükler."""
+    """Önceki Bot kayıtlarını ("Bot" / "Bot XX" grupları) geri yükler."""
     out = []
     for e in parse_m3u(text):
-        if (e["group"] or "").strip().casefold() != "bot":
+        g = (e["group"] or "").strip()
+        gl = g.casefold()
+        if gl != "bot" and not gl.startswith("bot "):
             continue
         cc = country_of(e["tvg_id"])
         m = _PREFIX_RE.match(e["name"] or "")
@@ -519,7 +683,15 @@ def _previous_from_m3u(text, source_label):
             if not cc:
                 cc = m.group(1)
             e["name"] = e["name"][m.end():]
+        if not cc:
+            # Ülke kategorisinin son ekinden de çözülebilir: "Bot TR".
+            mg = re.fullmatch(r"bot\s+([A-Za-z]{2,3})", g, re.IGNORECASE)
+            if mg:
+                cand = mg.group(1).upper()
+                if cand == "INT" or cand in VALID_CODES:
+                    cc = "GB" if cand == "UK" else cand
         e["cc"] = cc or "INT"
+        e["path"] = ""
         e["cc_hint"] = ""
         e["source"] = source_label
         out.append(e)
@@ -617,20 +789,81 @@ def _first_target(playlist_text, base_url):
     return None
 
 
-def test_stream(url):
-    """Yayın açılıyor mu? Açılıyorsa True.
+SEG_MIN_BYTES = 4096         # ilk parçada aranan en küçük gerçek veri
+VOD_MAX_SECONDS = 7200       # ENDLIST'li listenin canlı sayılma eşiği
 
-    HLS: ana liste -> (varsa) variant liste -> ilk parçaya aralık isteği.
-    Düz akış (mp3/mp4/ts): aralık isteği 200/206 ise açık sayılır.
+
+def _fetch_bytes(url, timeout, limit=1 << 18, byte_range=None):
+    """(durum_kodu, baytlar) döndürür; hata olursa (None, b'')."""
+    headers = {"User-Agent": UA}
+    if byte_range:
+        headers["Range"] = byte_range
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read(limit)
+    except urllib.error.HTTPError as exc:
+        try:
+            return exc.code, exc.read(limit)
+        except Exception:
+            return exc.code, b""
+    except Exception:
+        return None, b""
+
+
+def _media_duration(playlist_text):
+    """Medya listesindeki #EXTINF sürelerinin toplamı (saniye)."""
+    total = 0.0
+    for line in playlist_text.splitlines():
+        if line.startswith("#EXTINF:"):
+            try:
+                total += float(line.split(":", 1)[1].split(",", 1)[0])
+            except ValueError:
+                pass
+    return total
+
+
+_VIDEO_CODEC_RE = re.compile(
+    r"(?i)(avc1|hev1|hvc1|vp09|vp08|av01|mp4v)")
+
+
+def _master_audio_only(playlist_text):
+    """Ana listedeki tüm varyantlar yalnız ses kodeği taşıyorsa True."""
+    codecs = re.findall(r'#EXT-X-STREAM-INF:[^\n]*CODECS="([^"]*)"',
+                        playlist_text)
+    if not codecs:
+        return False
+    return all(not _VIDEO_CODEC_RE.search(c) for c in codecs)
+
+
+def test_stream(url):
+    """SIKI sınama: yayın gerçekten canlı TV yayını olarak açılıyor mu?
+
+    Liste açılışı YETMEZ:
+      - Ses-only ana liste (varyantların hepsi ses kodekli) elenir.
+      - #EXT-X-ENDLIST taşıyan ve toplam süresi kısa (<2 sa) liste
+        VOD sayılır, elenir.
+      - Parçaları ses dosyası (.aac/.mp3/.m4a) olan liste elenir.
+      - İlk medya parçası gerçekten iner; boyutu >= SEG_MIN_BYTES
+        olmalı, TS ise senkron baytı (0x47), MP4 parçası ise kutu
+        imzası (ftyp/styp/sidx) denetlenir.
+    Düz akış: 200/206 + en az 1 KB veri; ID3 başlıklı (ses) elenir.
     """
     low = url.lower().split("?")[0]
     if ".m3u8" not in low and ".m3u" not in low:
-        code, _ = _fetch(url, SEG_TIMEOUT, limit=1024, byte_range="bytes=0-1023")
-        return code in (200, 206)
+        code, data = _fetch_bytes(url, SEG_TIMEOUT, limit=1 << 15,
+                                  byte_range="bytes=0-32767")
+        if code not in (200, 206) or len(data) < 1024:
+            return False
+        if data[:3] == b"ID3":
+            return False    # ses akışı (radyo), TV değil
+        return True
     code, text = _fetch(url, FETCH_TIMEOUT)
     if code != 200 or "#EXTM3U" not in text:
         return False
     if "#EXT-X-STREAM-INF" in text:
+        if _master_audio_only(text):
+            return False
         variant = _first_target(text, url)
         if not variant:
             return False
@@ -640,11 +873,29 @@ def test_stream(url):
         url = variant
     if "#EXTINF" not in text:
         return False
+    if "#EXT-X-ENDLIST" in text and _media_duration(text) < VOD_MAX_SECONDS:
+        return False        # kısa VOD listesi; canlı yayın değil
     seg = _first_target(text, url)
     if not seg:
         return False
-    code, _ = _fetch(seg, SEG_TIMEOUT, limit=1024, byte_range="bytes=0-1023")
-    return code in (200, 206)
+    seg_low = seg.lower().split("?")[0]
+    if seg_low.endswith((".aac", ".mp3", ".m4a")):
+        return False        # ses-only yayın (radyo)
+    code, data = _fetch_bytes(seg, SEG_TIMEOUT, limit=1 << 18,
+                              byte_range="bytes=0-262143")
+    if code not in (200, 206):
+        return False
+    if len(data) < SEG_MIN_BYTES:
+        return False
+    if seg_low.endswith(".ts"):
+        if data[0:1] != b"\x47":
+            return False
+        if len(data) >= 189 and data[188:189] != b"\x47":
+            return False
+    elif seg_low.endswith((".m4s", ".mp4", ".cmfv", ".m4v")):
+        if not any(sig in data[:16] for sig in (b"ftyp", b"styp", b"sidx")):
+            return False
+    return True
 
 
 # ------------------------------------------------------------ çıktı
@@ -657,7 +908,8 @@ def extinf(entry):
         attrs.append(f'tvg-id="{entry["tvg_id"]}"')
     if entry["logo"]:
         attrs.append(f'tvg-logo="{entry["logo"]}"')
-    attrs.append('group-title="Bot"')
+    # Ülke kategorisi: "Bot TR", "Bot DE", ... (bilinmeyen: "Bot INT")
+    attrs.append(f'group-title="Bot {entry["cc"]}"')
     return f'#EXTINF:-1 {" ".join(attrs)},{entry["cc"]}: {name}'
 
 
@@ -743,7 +995,7 @@ def main(argv=None):
         seen.add(e["url"])
         unique.append(e)
 
-    # +18 kuralı (tek içerik kuralı)
+    # +18 kuralı
     candidates = []
     adult_dropped = 0
     for e in unique:
@@ -751,8 +1003,21 @@ def main(argv=None):
             adult_dropped += 1
         else:
             candidates.append(e)
+
+    # İçerik filtresi: yalnız gerçek canlı TV kanalları sınamaya girer
+    # (test/VOD/podcast/radyo kayıt düzeyinde elenir).
+    content_dropped = {"test": 0, "vod": 0, "podcast": 0, "radyo": 0}
+    kept = []
+    for e in candidates:
+        reason = content_filter_reason(e)
+        if reason:
+            content_dropped[reason] += 1
+        else:
+            kept.append(e)
+    candidates = kept
     kurdish_found = sum(1 for e in candidates if is_kurdish(e["group"], e["name"]))
-    log(f"Tekrar: {dupes} | +18 elenen: {adult_dropped} | sınanacak: {len(candidates)}")
+    log(f"Tekrar: {dupes} | +18 elenen: {adult_dropped} | "
+        f"içerik filtresi: {content_dropped} | sınanacak: {len(candidates)}")
     log(f"Kürtçe bulunan: {kurdish_found}")
 
     if not candidates:
@@ -835,6 +1100,11 @@ def main(argv=None):
         "total_entries": total,
         "duplicate_urls": dupes,
         "adult_dropped": adult_dropped,
+        "content_dropped": content_dropped,
+        "working_by_country": {
+            cc: sum(1 for e in working if e["cc"] == cc)
+            for cc in sorted({e["cc"] for e in working})
+        },
         "tested": len(candidates),
         "working": len(working),
         "kurdish_found": kurdish_found,
@@ -872,8 +1142,10 @@ def write_step_summary(report):
         f"- Toplanan kayıt: {report['total_entries']}",
         f"- Tekrar adres: {report['duplicate_urls']}",
         f"- +18 elenen: {report['adult_dropped']}",
+        f"- İçerik filtresi elenen: {report.get('content_dropped', {})}",
         f"- Sınanan: {report['tested']}",
-        f"- **Çalışan (Bot grubuna giren): {report['working']}**",
+        f"- **Çalışan (Bot ülke kategorilerine giren): {report['working']}**",
+        f"- Ülke dağılımı: {report.get('working_by_country', {})}",
         f"- Kürtçe bulunan: {report['kurdish_found']} | çalışan: "
         f"{report['kurdish_working']}",
         f"- Önceki kayıtlardan yaşayan: {report['previous_survived']}/"
