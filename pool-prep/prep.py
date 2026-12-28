@@ -377,7 +377,7 @@ def main(argv=None):
                   list_logos = {c["logo"] for c in channels if c["logo"]}
               stat["logos"] = len(list_logos)
                 logo_urls |= list_logos
-                        entry["logo_urls"] = list_logos
+                entry["logo_urls"] = list_logos
 
                 wanted = {c["key"] for c in channels if c["key"]}
                 merged = {}
