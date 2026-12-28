@@ -1,0 +1,396 @@
+{
+ "generated_at": "2026-12-28T12:53:53Z",
+ "source_rule": "Yalnız GitHub'da son 3 ayda güncellenmiş halka açık IPTV depoları; iptv-org ve Free-TV kaynak değildir.",
+ "sources": [
+  {
+   "repo": "Samanmkh/global-iptv-hub",
+   "pushed_at": "2026-12-28T12:43:19Z",
+   "stars": 0,
+   "files": 4,
+   "entries": 8449,
+   "note": ""
+  },
+  {
+   "repo": "SebastianKater-Wegscheider/Kater",
+   "pushed_at": "2026-12-28T12:43:16Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "jmbozo/iptv-lista",
+   "pushed_at": "2026-12-28T12:42:43Z",
+   "stars": 2,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "Arctixgh/PrismPlay",
+   "pushed_at": "2026-12-28T12:42:35Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "abidsuhaib525-bot/Criz-Tv",
+   "pushed_at": "2026-12-28T12:42:28Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "glinbor-studio/streamore",
+   "pushed_at": "2026-12-28T12:42:24Z",
+   "stars": 3,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "ASeed223/iptv-smart",
+   "pushed_at": "2026-12-28T12:41:53Z",
+   "stars": 0,
+   "files": 4,
+   "entries": 575,
+   "note": ""
+  },
+  {
+   "repo": "Diljan707/new",
+   "pushed_at": "2026-12-28T12:41:15Z",
+   "stars": 6,
+   "files": 3,
+   "entries": 2299,
+   "note": ""
+  },
+  {
+   "repo": "boschtv/boschtv",
+   "pushed_at": "2026-12-28T12:40:32Z",
+   "stars": 4,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "disbag/tvguide",
+   "pushed_at": "2026-12-28T12:39:35Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 628,
+   "note": ""
+  },
+  {
+   "repo": "Mr-Streamer-OSS/MrStreamer",
+   "pushed_at": "2026-12-28T12:38:07Z",
+   "stars": 9,
+   "files": 10,
+   "entries": 23,
+   "note": ""
+  },
+  {
+   "repo": "suphero/bullet-iptv",
+   "pushed_at": "2026-12-28T12:36:23Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 15,
+   "note": ""
+  },
+  {
+   "repo": "wnhhh/iptv-list",
+   "pushed_at": "2026-12-28T12:35:57Z",
+   "stars": 12,
+   "files": 1,
+   "entries": 879,
+   "note": ""
+  },
+  {
+   "repo": "merihfiliz/m3u-tv-list",
+   "pushed_at": "2026-12-28T12:34:02Z",
+   "stars": 12,
+   "files": 4,
+   "entries": 920,
+   "note": ""
+  },
+  {
+   "repo": "ishaaaak18/streambox-channels",
+   "pushed_at": "2026-12-28T12:34:02Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 43,
+   "note": ""
+  },
+  {
+   "repo": "ijackisrael/my-iptv-playlist",
+   "pushed_at": "2026-12-28T12:33:46Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 7523,
+   "note": ""
+  },
+  {
+   "repo": "CGG888/SrcBox",
+   "pushed_at": "2026-12-28T12:33:04Z",
+   "stars": 308,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "acidjesuz/EPGTalk",
+   "pushed_at": "2026-12-28T12:32:39Z",
+   "stars": 211,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "dentonescu/home-iptv-playlists",
+   "pushed_at": "2026-12-28T12:31:49Z",
+   "stars": 7,
+   "files": 2,
+   "entries": 8820,
+   "note": ""
+  },
+  {
+   "repo": "findmydevice364-hub/M3U-Tools",
+   "pushed_at": "2026-12-28T12:31:49Z",
+   "stars": 1,
+   "files": 8,
+   "entries": 3037,
+   "note": ""
+  },
+  {
+   "repo": "sulthanpamenan/IPTV_Master",
+   "pushed_at": "2026-12-28T12:30:47Z",
+   "stars": 5,
+   "files": 7,
+   "entries": 4258,
+   "note": ""
+  },
+  {
+   "repo": "travnie/twojstar",
+   "pushed_at": "2026-12-28T12:30:44Z",
+   "stars": 9,
+   "files": 2,
+   "entries": 215,
+   "note": ""
+  },
+  {
+   "repo": "3Mahin/IPTV",
+   "pushed_at": "2026-12-28T12:30:38Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 108,
+   "note": ""
+  },
+  {
+   "repo": "nehalmahamuddev/SM-IPTV-Category-Playlists-Auto-Sync",
+   "pushed_at": "2026-12-28T12:30:30Z",
+   "stars": 2,
+   "files": 37,
+   "entries": 3394,
+   "note": ""
+  },
+  {
+   "repo": "doms9/iptv",
+   "pushed_at": "2026-12-28T12:30:00Z",
+   "stars": 310,
+   "files": 4,
+   "entries": 1202,
+   "note": ""
+  },
+  {
+   "repo": "XIBIX1980/IPTV2Plex",
+   "pushed_at": "2026-12-28T12:27:04Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "edipofelipeoliveira-cyber/streamgrid-player",
+   "pushed_at": "2026-12-28T12:26:31Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "zhangzewen199/IPTV-ZZW",
+   "pushed_at": "2026-12-28T12:18:13Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 86,
+   "note": ""
+  },
+  {
+   "repo": "stackia/rtp2httpd",
+   "pushed_at": "2026-12-28T12:17:31Z",
+   "stars": 2870,
+   "files": 1,
+   "entries": 5,
+   "note": ""
+  },
+  {
+   "repo": "DarkCristian/IPTV-Argentina-MPV",
+   "pushed_at": "2026-12-28T12:17:14Z",
+   "stars": 1,
+   "files": 3,
+   "entries": 1193,
+   "note": ""
+  },
+  {
+   "repo": "BDSuspiciouS/orbyt",
+   "pushed_at": "2026-12-28T12:16:14Z",
+   "stars": 0,
+   "files": 2,
+   "entries": 19,
+   "note": ""
+  },
+  {
+   "repo": "Julhid/muvixa-releases",
+   "pushed_at": "2026-12-28T12:14:15Z",
+   "stars": 4,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "yyyr-otz/iptv-api",
+   "pushed_at": "2026-12-28T12:13:27Z",
+   "stars": 14,
+   "files": 4,
+   "entries": 8006,
+   "note": ""
+  },
+  {
+   "repo": "OpenWars2011/iptv-player",
+   "pushed_at": "2026-12-28T12:10:13Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "hujingguang/ChinaIPTV",
+   "pushed_at": "2026-12-28T12:10:05Z",
+   "stars": 2210,
+   "files": 21,
+   "entries": 6644,
+   "note": ""
+  }
+ ],
+ "total_entries": 58341,
+ "duplicate_urls": 24713,
+ "adult_dropped": 104,
+ "tested": 33524,
+ "working": 16955,
+ "kurdish_found": 26,
+ "kurdish_working": 23,
+ "previous_loaded": 0,
+ "previous_survived": 0,
+ "previous_note": "kutudan 0",
+ "elapsed_seconds": 634.0,
+ "country_examples": [
+  {
+   "hint": "apps/desktop/test/fixtures/hls/sound-es.m3u8",
+   "code": "ES",
+   "channel": ""
+  },
+  {
+   "hint": "apps/desktop/test/fixtures/hls/sound-es.m3u8",
+   "code": "ES",
+   "channel": ""
+  },
+  {
+   "hint": "apps/desktop/test/fixtures/hls/sound-es.m3u8",
+   "code": "ES",
+   "channel": ""
+  },
+  {
+   "hint": "apps/desktop/test/fixtures/hls/sound-es.m3u8",
+   "code": "ES",
+   "channel": ""
+  },
+  {
+   "hint": "apps/desktop/test/fixtures/hls/subtitles-de.m3u8",
+   "code": "DE",
+   "channel": ""
+  },
+  {
+   "hint": "apps/desktop/test/fixtures/hls/subtitles-fr.m3u8",
+   "code": "FR",
+   "channel": ""
+  },
+  {
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "Sinema 1"
+  },
+  {
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "F SİNEMA"
+  },
+  {
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "DİGİNET CİNENA"
+  },
+  {
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "FİX TV"
+  },
+  {
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "Life TV"
+  },
+  {
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "wpt.prime.tr tvg-logo="
+  }
+ ],
+ "script_examples": [
+  {
+   "name": "Pleasant Programming – The Robot Meditation Channel [282c1dd",
+   "cc": "INT"
+  },
+  {
+   "name": "翡翠台·4K",
+   "cc": "INT"
+  },
+  {
+   "name": "翡翠台·备用1·1080p",
+   "cc": "INT"
+  },
+  {
+   "name": "翡翠台·备用2·1080p",
+   "cc": "INT"
+  },
+  {
+   "name": "翡翠台·备用3·1080p",
+   "cc": "INT"
+  },
+  {
+   "name": "翡翠台·备用4·1080p",
+   "cc": "INT"
+  },
+  {
+   "name": "明珠台·1080p",
+   "cc": "INT"
+  },
+  {
+   "name": "无线新闻·1080p",
+   "cc": "INT"
+  }
+ ],
+ "posted_to_bin": true,
+ "base_source": "kutu (Bot grubu ayıklandı)",
+ "note": "Sınama GitHub Actions koşucusundan yapıldı; coğrafi engelli yayınlar elenmiş olabilir."
+}
