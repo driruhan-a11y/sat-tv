@@ -1,8 +1,9 @@
 name: Bot (Canlı TV Bot grubu)
 
 # SAT TV "Bot" işi: GitHub'da son 3 ayda güncellenmiş, halka açık IPTV
-# liste depolarını tek tek tarar; bulunan yayınları sınar, yalnız
-# açılanları temel listenin sonuna "Bot" grubuyla ekler.
+# liste depolarını tek tek tarar; bulunan yayınları sıkı sınar, yalnız
+# gerçek canlı TV kanallarını temel listenin sonuna ÜLKE KATEGORİLERİYLE
+# ("Bot TR", "Bot DE", ...) ekler. HAFTADA BİR çalışır (Pazartesi).
 # Betik: pool-prep/bot.py
 # Temel liste: kutudaki mevcut listenin "Bot" grubu dışındaki kısmı
 #   (elle doğrulanmış kayıtlar; bot o kısmı AYNEN korur, DOKUNMAZ).
@@ -21,8 +22,11 @@ name: Bot (Canlı TV Bot grubu)
 #   - BİRİKİM İLKESİ: bulunanlar birikir; önceki Bot kayıtları kutudan
 #     geri okunup yeniden sınanır, yalnız ölen adresler düşer.
 #   - Kürtçe kanallar özellikle aranır ve raporda ayrıca sayılır.
-#   - İçerik filtresi YOKTUR; eleme yalnız ölü (açılmayan) adreslerdir.
-#   - TEK içerik kuralı: +18 / yetişkin (XXX) kanallar Bot grubuna GİRMEZ.
+#   - İÇERİK FİLTRESİ: yalnız gerçek canlı TV kanalları; test/fixture,
+#     VOD (film/dizi), podcast ve RADYO/ses yayınları GİRMEZ.
+#   - SIKI SINAMA: liste açılışı yetmez; ilk parça gerçekten inmelidir.
+#   - +18 / yetişkin (XXX) kanallar Bot gruplarına GİRMEZ.
+#   - ARAMA ülke ülkedir, İKİ DİLDE: İngilizce + ülkenin kendi dili.
 #   - Ülke eşlemesi çok dillidir (Türkçe/İngilizce/yerel dil + yerel
 #     alfabe); kanal adlarındaki yerel alfabe aynen korunur.
 #
@@ -30,7 +34,7 @@ name: Bot (Canlı TV Bot grubu)
 
 on:
   schedule:
-    - cron: "23 4 * * *"    # günde bir (04:23 UTC)
+    - cron: "23 4 * * 1"    # haftada bir: Pazartesi 04:23 UTC
   workflow_dispatch:          # elle tetikleme
 
 permissions:
