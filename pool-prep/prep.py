@@ -20,11 +20,9 @@ Havuzdaki (npoint) M3U listelerini indirir, her liste için:
 
 Yalnız Python 3 standart kitaplığı kullanılır.
 """
-
-import argparse
 import gzip
-import hashlib
-import json
+
+
 import lzma
 import os
 import re
@@ -370,14 +368,8 @@ def main(argv=None):
                 log(f"[{name}] M3U indiriliyor...")
                 raw = http_get(url, timeout=180)
                 text = raw.decode("utf-8", errors="replace")
-                if name.strip() == "Turk":
-                    # Yalnız Turk listesi: M3U olduğu gibi kopyalanacak.
-                    entry["m3u_raw"] = raw
                 epg_urls, channels = parse_m3u(text)
                 stat["channels"] = len(channels)
-                stat["epg_urls"] = epg_urls
-                list_logos = {c["logo"] for c in channels if c["logo"]}
-                stat["logos"] = len(list_logos)
                 logo_urls |= list_logos
                 entry["logo_urls"] = list_logos
 
@@ -439,12 +431,6 @@ def main(argv=None):
         entry["epg_bytes"] = os.path.getsize(p)
         log(f"{entry['slug']}/epg.json.gz: {entry['epg_bytes']} bayt, "
             f"{len(entry['epg'])} kanal")
-        if entry["m3u_raw"] is not None:
-            lp = os.path.join(d, "list.m3u")
-            with open(lp, "wb") as fh:
-                fh.write(entry["m3u_raw"])
-            entry["list_bytes"] = os.path.getsize(lp)
-            log(f"{entry['slug']}/list.m3u: {entry['list_bytes']} bayt")
 
     # ---- Logo paketi (toplu + liste başına)
     logo_map = {}
@@ -492,9 +478,6 @@ def main(argv=None):
             "logos": f"{entry['slug']}/logos.zip",
             "logos_bytes": entry["logos_bytes"],
         }
-        if entry["list_bytes"]:
-            stat["files"]["list"] = f"{entry['slug']}/list.m3u"
-            stat["files"]["list_bytes"] = entry["list_bytes"]
 
     index = {
         "generated_at": generated_at,
