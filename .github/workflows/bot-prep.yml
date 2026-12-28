@@ -8,14 +8,12 @@ name: Bot (Canlı TV Bot grubu)
 # Temel liste: kutudaki mevcut listenin "Bot" grubu dışındaki kısmı
 #   (elle doğrulanmış kayıtlar; bot o kısmı AYNEN korur, DOKUNMAZ).
 #   Böylece depoda temel liste dosyası tutmak GEREKMEZ.
-#
 # ÇIKTI KURALI (kullanıcı kararı): GitHub'da M3U içeriği OLMAYACAK.
 #   Birleşik liste dosyaya/depoya YAZILMAZ; BOT_POST_URL adresine
 #   {"m3u": "<birleşik M3U metni>"} gövdesiyle POST edilir (npoint kutusu).
 #   Adres aşağıdaki env bölümünde açıkça tanımlıdır (prep.py'deki
 #   POOL_URL ile aynı düzen). Depoya yalnız bot-report.json (sayılar)
 #   işlenir; özet ayrıca iş özetine (job summary) yazılır.
-#
 # KAYNAK KURALI (kesin): Yalnız GitHub depoları. iptv-org dizini ve
 #   Free-TV KAYNAK DEĞİLDİR; aramada çıksalar bile atlanırlar.
 # KURALLAR (bot.py içinde de kalıcı):
@@ -29,41 +27,33 @@ name: Bot (Canlı TV Bot grubu)
 #   - ARAMA ülke ülkedir, İKİ DİLDE: İngilizce + ülkenin kendi dili.
 #   - Ülke eşlemesi çok dillidir (Türkçe/İngilizce/yerel dil + yerel
 #     alfabe); kanal adlarındaki yerel alfabe aynen korunur.
-#
 # Bu dosya deponun .github/workflows/ klasöründe durmalıdır.
-
 on:
   schedule:
-    - cron: "23 4 * * 1"    # haftada bir: Pazartesi 04:23 UTC
-  workflow_dispatch:          # elle tetikleme
+    - cron: "0 2 * * 1"  # Pazartesi 02:00 UTC
+  workflow_dispatch:
+
+env:
+  BOT_POST_URL: https://api.npoint.io/1d8fbfc3e3fdc9ce5b25
 
 permissions:
   contents: write
 
-concurrency:
-  group: bot-prep
-  cancel-in-progress: false
-
 jobs:
   bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      # Birleşik listenin POST edileceği npoint kutusu (gövde: {"m3u": ...})
-      BOT_POST_URL: "https://api.npoint.io/bdbd97a12f798b69f930"
     steps:
       - name: Depoyu al
         uses: actions/checkout@v4
-
       - name: Python kur
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Botu çalıştır (liste kutuya POST edilir)
-        run: python3 pool-prep/bot.py
-
+      - name: Botu çalıştır
+        run: python pool-prep/bot.py
       - name: Raporu işle (M3U yok, yalnız sayılar)
         run: |
           git config user.name "github-actions[bot]"
@@ -77,5 +67,21 @@ jobs:
             echo "Değişiklik yok, commit atlanıyor."
           else
             git commit -m "Bot raporu güncellendi ($(date -u +%Y-%m-%dT%H:%MZ))"
-            git push
+            # Çalışma sırasında main dalına başka push gelmiş olabilir
+            # (fast-forward olmayan push reddedilir): push öncesi rebase
+            # et; push yine reddedilirse yeniden dene (en çok 3 push).
+            # Rebase çakışması olursa adım hata verir, sessizce geçmez.
+            for deneme in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin main; then
+                echo "Push başarılı (deneme $deneme)."
+                break
+              fi
+              if [ "$deneme" = "3" ]; then
+                echo "Push 3 denemede de reddedildi."
+                exit 1
+              fi
+              echo "Push reddedildi, 10 sn bekleyip yeniden deneniyor..."
+              sleep 10
+            done
           fi
