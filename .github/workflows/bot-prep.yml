@@ -1,0 +1,77 @@
+name: Bot (Canlı TV Bot grubu)
+
+# SAT TV "Bot" işi: GitHub'da son 3 ayda güncellenmiş, halka açık IPTV
+# liste depolarını tek tek tarar; bulunan yayınları sınar, yalnız
+# açılanları temel listenin sonuna "Bot" grubuyla ekler.
+# Betik: pool-prep/bot.py
+# Temel liste: kutudaki mevcut listenin "Bot" grubu dışındaki kısmı
+#   (elle doğrulanmış kayıtlar; bot o kısmı AYNEN korur, DOKUNMAZ).
+#   Böylece depoda temel liste dosyası tutmak GEREKMEZ.
+#
+# ÇIKTI KURALI (kullanıcı kararı): GitHub'da M3U içeriği OLMAYACAK.
+#   Birleşik liste dosyaya/depoya YAZILMAZ; BOT_POST_URL adresine
+#   {"m3u": "<birleşik M3U metni>"} gövdesiyle POST edilir (npoint kutusu).
+#   Adres aşağıdaki env bölümünde açıkça tanımlıdır (prep.py'deki
+#   POOL_URL ile aynı düzen). Depoya yalnız bot-report.json (sayılar)
+#   işlenir; özet ayrıca iş özetine (job summary) yazılır.
+#
+# KAYNAK KURALI (kesin): Yalnız GitHub depoları. iptv-org dizini ve
+#   Free-TV KAYNAK DEĞİLDİR; aramada çıksalar bile atlanırlar.
+# KURALLAR (bot.py içinde de kalıcı):
+#   - BİRİKİM İLKESİ: bulunanlar birikir; önceki Bot kayıtları kutudan
+#     geri okunup yeniden sınanır, yalnız ölen adresler düşer.
+#   - Kürtçe kanallar özellikle aranır ve raporda ayrıca sayılır.
+#   - İçerik filtresi YOKTUR; eleme yalnız ölü (açılmayan) adreslerdir.
+#   - TEK içerik kuralı: +18 / yetişkin (XXX) kanallar Bot grubuna GİRMEZ.
+#   - Ülke eşlemesi çok dillidir (Türkçe/İngilizce/yerel dil + yerel
+#     alfabe); kanal adlarındaki yerel alfabe aynen korunur.
+#
+# Bu dosya deponun .github/workflows/ klasöründe durmalıdır.
+
+on:
+  schedule:
+    - cron: "23 4 * * *"    # günde bir (04:23 UTC)
+  workflow_dispatch:          # elle tetikleme
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-prep
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Birleşik listenin POST edileceği npoint kutusu (gövde: {"m3u": ...})
+      BOT_POST_URL: "https://api.npoint.io/bdbd97a12f798b69f930"
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Botu çalıştır (liste kutuya POST edilir)
+        run: python3 pool-prep/bot.py
+
+      - name: Raporu işle (M3U yok, yalnız sayılar)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ ! -f bot-report.json ]; then
+            echo "bot-report.json yok, commit atlanıyor."
+            exit 0
+          fi
+          git add bot-report.json
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok, commit atlanıyor."
+          else
+            git commit -m "Bot raporu güncellendi ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push
+          fi
