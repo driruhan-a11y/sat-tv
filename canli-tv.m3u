@@ -1,0 +1,39 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="TRT1.tr" group-title="Canlı TV",TRT 1
+https://tv-trt1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TRT2.tr" group-title="Canlı TV",TRT 2
+https://tv-trt2.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TRTHaber.tr" group-title="Canlı TV",TRT Haber
+https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TRTCocuk.tr" group-title="Canlı TV",TRT Çocuk
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TRTMuzik.tr" group-title="Canlı TV",TRT Müzik
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="KanalD.tr" tvg-logo="https://static.kanald.com.tr/images/kanald-logo.png" group-title="Canlı TV",Kanal D
+https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3
+#EXTINF:-1 tvg-id="ShowTV.tr" tvg-logo="https://mo.ciner.com.tr/assets/images/showtv-logo-400x400.png" group-title="Canlı TV",Show TV
+https://ciner.daioncdn.net/showtv/showtv.m3u8?ce=3&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558&st=RBzhSuGauna0OGld-DJUVA&e=1664766175&tv=1
+#EXTINF:-1 tvg-id="NowTV.tr" tvg-logo="https://tpsbayxekmes.merlincdn.net/img/logos/logo.svg" group-title="Canlı TV",NOW TV
+https://nowtv.daioncdn.net/nowtv/nowtv.m3u8?ce=3&app=65fa8997-2b2f-4529-85ea-84318628a608&st=7X0F86ho44Ac2SJDsgMwcw&e=1798447282
+#EXTINF:-1 tvg-id="TV8.tr" tvg-logo="https://www.tv8.com.tr/assets/images/tv8-logo.png" group-title="Canlı TV",TV8
+https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3
+#EXTINF:-1 tvg-id="NTV.tr" tvg-logo="https://cdn.ntv.com.tr/img/logo.svg" group-title="Canlı TV",NTV
+https://dogus.daioncdn.net/ntv/ntv.m3u8
+#EXTINF:-1 tvg-id="TGRTHaber.tr" tvg-logo="https://s.tgrthaber.com/s/assets/logo.png" group-title="Canlı TV",TGRT Haber
+https://canli.tgrthaber.com/tgrt.m3u8
+#EXTINF:-1 tvg-id="SuperFM.tr" group-title="Radyo",Süper FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FM.mp3
+#EXTINF:-1 tvg-id="MetroFM.tr" group-title="Radyo",Metro FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM.mp3
+#EXTINF:-1 tvg-id="JoyFM.tr" group-title="Radyo",Joy FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_FM.mp3
+#EXTINF:-1 tvg-id="VirginRadioTR.tr" group-title="Radyo",Virgin Radio TR
+https://playerservices.streamtheworld.com/api/livestream-redirect/VIRGIN_RADIO.mp3
+#EXTINF:-1 tvg-id="JoyTurk.tr" group-title="Radyo",JoyTürk
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK.mp3
+#EXTINF:-1 tvg-id="PowerFM.tr" group-title="Radyo",Power FM
+https://live.powerapp.com.tr/powerfmadver/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="PowerTurk.tr" group-title="Radyo",Power Türk
+https://listen.powerapp.com.tr/powerturk/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="CNNTurkRadyo.tr" group-title="Radyo",CNN Türk Radyo
+https://moondigitaledge2.radyotvonline.net/cnnturk/playlist.m3u8
