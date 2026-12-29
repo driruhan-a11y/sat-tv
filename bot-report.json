@@ -1,285 +1,285 @@
 {
- "generated_at": "2026-12-29T03:03:25Z",
+ "generated_at": "2026-12-29T10:52:57Z",
  "source_rule": "Yalnız GitHub'da son 3 ayda güncellenmiş halka açık IPTV depoları; iptv-org ve Free-TV kaynak değildir.",
  "sources": [
   {
-   "repo": "pochexxgt/tv-iptv-playlist",
-   "pushed_at": "2026-12-29T02:42:35Z",
+   "repo": "luvhx/hls-carousel",
+   "pushed_at": "2026-12-29T10:24:13Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "womomo8/IPTV-Auto",
+   "pushed_at": "2026-12-29T10:22:10Z",
    "stars": 0,
    "files": 1,
-   "entries": 2432,
+   "entries": 122,
    "note": ""
   },
   {
-   "repo": "KadenFreezie/Thor",
-   "pushed_at": "2026-12-29T02:42:22Z",
-   "stars": 0,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "andrew-snape/MG4-Streams",
-   "pushed_at": "2026-12-29T02:40:55Z",
-   "stars": 0,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "LuckyWDGS/YingShiCang",
-   "pushed_at": "2026-12-29T02:40:00Z",
-   "stars": 45,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "nick-clement/uk-freeview-iptv",
-   "pushed_at": "2026-12-29T02:38:43Z",
-   "stars": 0,
-   "files": 1,
-   "entries": 28,
-   "note": ""
-  },
-  {
-   "repo": "aria-tv/aria",
-   "pushed_at": "2026-12-29T02:38:00Z",
-   "stars": 63,
-   "files": 60,
-   "entries": 3542,
-   "note": ""
-  },
-  {
-   "repo": "fanmingming/live",
-   "pushed_at": "2026-12-29T02:36:22Z",
-   "stars": 29257,
-   "files": 13,
-   "entries": 2882,
-   "note": ""
-  },
-  {
-   "repo": "Emrodev/IPVIO-Stream",
-   "pushed_at": "2026-12-29T02:36:20Z",
-   "stars": 1033,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "techgorb/Aurea-IPTV-Player-Android",
-   "pushed_at": "2026-12-29T02:36:00Z",
-   "stars": 0,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "fparrav/mi-iptv",
-   "pushed_at": "2026-12-29T02:35:57Z",
+   "repo": "cycle252/channelbox-playlist",
+   "pushed_at": "2026-12-29T10:21:24Z",
    "stars": 1,
-   "files": 1,
-   "entries": 2758,
+   "files": 0,
+   "entries": 0,
    "note": ""
   },
   {
-   "repo": "merihfiliz/m3u-tv-list",
-   "pushed_at": "2026-12-29T02:33:51Z",
-   "stars": 14,
-   "files": 4,
-   "entries": 920,
+   "repo": "qingtingjjjjjjj/iptv-auto-update",
+   "pushed_at": "2026-12-29T10:21:24Z",
+   "stars": 17,
+   "files": 0,
+   "entries": 0,
    "note": ""
   },
   {
-   "repo": "CricZone/my-iptv-channel",
-   "pushed_at": "2026-12-29T02:33:14Z",
+   "repo": "andreadegiovinebk/xtream-iptv-client-bk",
+   "pushed_at": "2026-12-29T10:20:16Z",
    "stars": 0,
-   "files": 1,
-   "entries": 6,
-   "note": ""
-  },
-  {
-   "repo": "sagorbiswasrb-crypto/iptv-playlist",
-   "pushed_at": "2026-12-29T02:32:50Z",
-   "stars": 0,
-   "files": 1,
-   "entries": 1697,
+   "files": 0,
+   "entries": 0,
    "note": ""
   },
   {
    "repo": "fk0u/once-home",
-   "pushed_at": "2026-12-29T02:31:41Z",
-   "stars": 241,
+   "pushed_at": "2026-12-29T10:20:01Z",
+   "stars": 242,
    "files": 1,
-   "entries": 2664,
+   "entries": 2674,
    "note": ""
   },
   {
-   "repo": "profullstack/media-streamer",
-   "pushed_at": "2026-12-29T02:31:36Z",
-   "stars": 83,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "moodiness/polyfin",
-   "pushed_at": "2026-12-29T02:31:34Z",
-   "stars": 55,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "wzy80119-cell/wsgc-EPG",
-   "pushed_at": "2026-12-29T02:31:11Z",
-   "stars": 0,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "sulthanpamenan/IPTV_Master",
-   "pushed_at": "2026-12-29T02:30:45Z",
-   "stars": 5,
-   "files": 4,
-   "entries": 1314,
-   "note": ""
-  },
-  {
-   "repo": "3Mahin/IPTV",
-   "pushed_at": "2026-12-29T02:30:33Z",
-   "stars": 0,
-   "files": 1,
-   "entries": 108,
-   "note": ""
-  },
-  {
-   "repo": "doms9/iptv",
-   "pushed_at": "2026-12-29T02:30:11Z",
-   "stars": 310,
-   "files": 4,
-   "entries": 1212,
-   "note": ""
-  },
-  {
-   "repo": "axufuris/VoraMediaServer",
-   "pushed_at": "2026-12-29T02:29:31Z",
-   "stars": 20,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "joao-gulin/babylon",
-   "pushed_at": "2026-12-29T02:29:16Z",
-   "stars": 0,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "brandomoore/Plozz",
-   "pushed_at": "2026-12-29T02:28:23Z",
-   "stars": 277,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "Doanduy09/DuyTV",
-   "pushed_at": "2026-12-29T02:28:04Z",
-   "stars": 2,
-   "files": 2,
-   "entries": 134,
-   "note": ""
-  },
-  {
-   "repo": "Samanmkh/global-iptv-hub",
-   "pushed_at": "2026-12-29T02:25:32Z",
-   "stars": 0,
-   "files": 1,
-   "entries": 2,
-   "note": ""
-  },
-  {
-   "repo": "shahriyarsojibhasan/SHAHRIYAR-LIVE-TV",
-   "pushed_at": "2026-12-29T02:24:47Z",
-   "stars": 6,
-   "files": 5,
-   "entries": 1395,
-   "note": ""
-  },
-  {
-   "repo": "aliflex4k-source/IRAQ-DIGITAL-TV-ANDROID-APP",
-   "pushed_at": "2026-12-29T02:24:09Z",
-   "stars": 0,
-   "files": 0,
-   "entries": 0,
-   "note": ""
-  },
-  {
-   "repo": "nikolosokin-collab/iptv-m3u",
-   "pushed_at": "2026-12-29T02:22:55Z",
-   "stars": 0,
-   "files": 2,
-   "entries": 34,
-   "note": ""
-  },
-  {
-   "repo": "IvanStoilov2/iptv",
-   "pushed_at": "2026-12-29T02:22:46Z",
-   "stars": 11,
-   "files": 1,
-   "entries": 72,
-   "note": ""
-  },
-  {
-   "repo": "philly0105/Rust-IPTV",
-   "pushed_at": "2026-12-29T02:22:26Z",
+   "repo": "glinbor-studio/streamore",
+   "pushed_at": "2026-12-29T10:18:50Z",
    "stars": 3,
    "files": 0,
    "entries": 0,
    "note": ""
   },
   {
-   "repo": "Julhid/muvixa-releases",
-   "pushed_at": "2026-12-29T02:20:52Z",
-   "stars": 4,
+   "repo": "mauliaqwa28/my-iptv",
+   "pushed_at": "2026-12-29T10:18:47Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 19488,
+   "note": ""
+  },
+  {
+   "repo": "upchr/meow",
+   "pushed_at": "2026-12-29T10:18:37Z",
+   "stars": 342,
    "files": 0,
    "entries": 0,
    "note": ""
   },
   {
-   "repo": "kali-upgrade/fox-iptv",
-   "pushed_at": "2026-12-29T02:19:16Z",
+   "repo": "CricZone/my-iptv-channel",
+   "pushed_at": "2026-12-29T10:18:13Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 6,
+   "note": ""
+  },
+  {
+   "repo": "FeridunN12/ibo-iptv-playlist",
+   "pushed_at": "2026-12-29T10:18:01Z",
+   "stars": 1,
+   "files": 2,
+   "entries": 828,
+   "note": ""
+  },
+  {
+   "repo": "sehoual55-lab/cle-iptv",
+   "pushed_at": "2026-12-29T10:17:54Z",
    "stars": 0,
    "files": 0,
    "entries": 0,
    "note": ""
   },
   {
-   "repo": "sabbir420haha/link3-iptv-auto",
-   "pushed_at": "2026-12-29T02:18:03Z",
-   "stars": 1,
-   "files": 7,
-   "entries": 613,
+   "repo": "Samanmkh/global-iptv-hub",
+   "pushed_at": "2026-12-29T10:16:16Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 2,
    "note": ""
   },
   {
-   "repo": "Svenouu/jp-epg",
-   "pushed_at": "2026-12-29T02:17:48Z",
+   "repo": "findmydevice364-hub/Iptv-ru-full2",
+   "pushed_at": "2026-12-29T10:15:51Z",
+   "stars": 0,
+   "files": 60,
+   "entries": 22312,
+   "note": ""
+  },
+  {
+   "repo": "nehalmahamuddev/SM-IPTV-Category-Playlists-Auto-Sync",
+   "pushed_at": "2026-12-29T10:15:23Z",
    "stars": 2,
+   "files": 37,
+   "entries": 3394,
+   "note": ""
+  },
+  {
+   "repo": "substanc1/iptv-russia",
+   "pushed_at": "2026-12-29T10:15:15Z",
+   "stars": 1,
+   "files": 11,
+   "entries": 948,
+   "note": ""
+  },
+  {
+   "repo": "sehoual55-lab/Abonnement-iptv-france",
+   "pushed_at": "2026-12-29T10:14:50Z",
+   "stars": 0,
    "files": 0,
    "entries": 0,
    "note": ""
   },
   {
-   "repo": "DuckKota/iptv",
-   "pushed_at": "2026-12-29T02:16:16Z",
+   "repo": "alexptbg/iptv-sanduk",
+   "pushed_at": "2026-12-29T10:14:50Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 74,
+   "note": ""
+  },
+  {
+   "repo": "dearbulut/iptv",
+   "pushed_at": "2026-12-29T10:14:42Z",
+   "stars": 78,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "merihfiliz/m3u-tv-list",
+   "pushed_at": "2026-12-29T10:13:48Z",
+   "stars": 14,
+   "files": 4,
+   "entries": 920,
+   "note": ""
+  },
+  {
+   "repo": "Mr-Streamer-OSS/MrStreamer",
+   "pushed_at": "2026-12-29T10:13:42Z",
+   "stars": 9,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "yyyr-otz/iptv-api",
+   "pushed_at": "2026-12-29T10:13:38Z",
+   "stars": 14,
+   "files": 4,
+   "entries": 7889,
+   "note": ""
+  },
+  {
+   "repo": "snwebdev211-jpg/iptv-collection",
+   "pushed_at": "2026-12-29T10:13:35Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "ishaaaak18/streambox-channels",
+   "pushed_at": "2026-12-29T10:13:25Z",
+   "stars": 0,
+   "files": 1,
+   "entries": 43,
+   "note": ""
+  },
+  {
+   "repo": "iptv-com/iptv",
+   "pushed_at": "2026-12-29T10:12:55Z",
+   "stars": 130,
+   "files": 2,
+   "entries": 1234,
+   "note": ""
+  },
+  {
+   "repo": "windozalmi/Playlist_IPTV_Pribadi",
+   "pushed_at": "2026-12-29T10:12:12Z",
+   "stars": 27,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "4gray/iptvnator",
+   "pushed_at": "2026-12-29T10:12:07Z",
+   "stars": 8226,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "thihazawsatellite/iptv_validated_list",
+   "pushed_at": "2026-12-29T10:11:31Z",
+   "stars": 7,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "cnetworkdelux/balkantv",
+   "pushed_at": "2026-12-29T10:11:26Z",
+   "stars": 3,
+   "files": 2,
+   "entries": 354,
+   "note": ""
+  },
+  {
+   "repo": "TAO-2026-beep/iptv-hub",
+   "pushed_at": "2026-12-29T10:11:06Z",
+   "stars": 3,
+   "files": 1,
+   "entries": 58,
+   "note": ""
+  },
+  {
+   "repo": "fparrav/mi-iptv",
+   "pushed_at": "2026-12-29T10:10:21Z",
+   "stars": 1,
+   "files": 1,
+   "entries": 2750,
+   "note": ""
+  },
+  {
+   "repo": "sdev-ch/zacte",
+   "pushed_at": "2026-12-29T10:09:00Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "studyvasu/custom-iptv-firestick",
+   "pushed_at": "2026-12-29T10:08:25Z",
    "stars": 2,
    "files": 1,
-   "entries": 248,
+   "entries": 3696,
+   "note": ""
+  },
+  {
+   "repo": "Arctixgh/TGStream",
+   "pushed_at": "2026-12-29T10:07:20Z",
+   "stars": 0,
+   "files": 0,
+   "entries": 0,
+   "note": ""
+  },
+  {
+   "repo": "LITUATUI/M3UPT",
+   "pushed_at": "2026-12-29T10:06:29Z",
+   "stars": 708,
+   "files": 1,
+   "entries": 551,
    "note": ""
   },
   {
@@ -349,156 +349,147 @@
  ],
  "code_search_files": 0,
  "code_search_note": "kod araması yarıda kesildi: HTTP Error 429: Too Many Requests",
- "total_entries": 25858,
- "duplicate_urls": 12318,
- "adult_dropped": 8,
+ "total_entries": 71140,
+ "duplicate_urls": 22737,
+ "adult_dropped": 29,
  "content_dropped": {
-  "test": 479,
-  "vod": 727,
+  "test": 5,
+  "vod": 525,
   "podcast": 3,
-  "radyo": 1933
+  "radyo": 480,
+  "bozuk_ad": 0
  },
  "working_by_country": {
   "AE": 40,
-  "AL": 18,
-  "AM": 4,
-  "AR": 193,
+  "AL": 17,
+  "AM": 3,
+  "AR": 183,
   "AT": 35,
   "AU": 174,
   "AZ": 10,
-  "BA": 7,
-  "BD": 80,
+  "BA": 8,
+  "BD": 60,
   "BE": 14,
-  "BG": 28,
-  "BO": 67,
-  "BR": 212,
-  "CA": 370,
-  "CH": 23,
-  "CL": 174,
-  "CN": 20748,
-  "CO": 160,
+  "BG": 27,
+  "BO": 57,
+  "BR": 204,
+  "CA": 361,
+  "CH": 22,
+  "CL": 167,
+  "CN": 19798,
+  "CO": 143,
   "CR": 75,
-  "CU": 2,
-  "CZ": 65,
-  "DE": 223,
-  "DK": 7,
-  "DO": 219,
-  "DZ": 3,
-  "EC": 47,
-  "EE": 19,
-  "EG": 14,
-  "ES": 355,
+  "CZ": 62,
+  "DE": 228,
+  "DK": 6,
+  "DO": 208,
+  "DZ": 4,
+  "EC": 44,
+  "EE": 17,
+  "EG": 13,
+  "ES": 358,
   "FI": 25,
-  "FR": 471,
-  "GB": 406,
-  "GE": 8,
-  "GR": 89,
-  "GT": 53,
-  "HN": 66,
-  "HR": 11,
-  "HU": 35,
+  "FR": 489,
+  "GB": 430,
+  "GE": 7,
+  "GR": 88,
+  "GT": 50,
+  "HN": 60,
+  "HR": 14,
+  "HU": 34,
   "ID": 124,
   "IE": 8,
-  "IL": 67,
-  "IN": 1501,
-  "INT": 22164,
-  "IQ": 42,
-  "IR": 132,
-  "IT": 208,
+  "IL": 62,
+  "IN": 1513,
+  "INT": 20455,
+  "IQ": 37,
+  "IR": 134,
+  "IT": 224,
   "JO": 9,
-  "JP": 121,
-  "KE": 9,
+  "JP": 74,
+  "KE": 11,
   "KR": 67,
-  "KW": 3,
-  "KZ": 13,
+  "KW": 2,
+  "KZ": 8,
   "LB": 22,
-  "LT": 6,
+  "LT": 3,
   "LV": 5,
   "MA": 9,
-  "ME": 4,
-  "MK": 8,
-  "MX": 303,
-  "MY": 9,
-  "NG": 36,
-  "NI": 42,
-  "NL": 119,
+  "ME": 7,
+  "MK": 9,
+  "MX": 302,
+  "MY": 7,
+  "NG": 38,
+  "NI": 38,
+  "NL": 121,
   "NO": 4,
   "NZ": 101,
-  "OM": 4,
-  "PA": 12,
-  "PE": 173,
-  "PH": 9,
-  "PK": 53,
+  "OM": 3,
+  "PA": 10,
+  "PE": 162,
+  "PH": 7,
+  "PK": 46,
   "PL": 71,
   "PS": 12,
-  "PT": 45,
-  "PY": 39,
-  "QA": 32,
-  "RO": 150,
-  "RS": 18,
-  "RU": 557,
-  "SA": 47,
-  "SE": 12,
+  "PT": 73,
+  "PY": 42,
+  "QA": 30,
+  "RO": 157,
+  "RS": 29,
+  "RU": 613,
+  "SA": 43,
+  "SE": 11,
   "SI": 1,
-  "SK": 19,
-  "SV": 113,
-  "SY": 9,
-  "TH": 37,
+  "SK": 20,
+  "SV": 102,
+  "SY": 8,
+  "TH": 52,
   "TN": 7,
-  "TR": 190,
-  "UA": 61,
-  "US": 2395,
-  "UY": 12,
+  "TR": 187,
+  "UA": 60,
+  "US": 2473,
+  "UY": 10,
   "VE": 57,
-  "VN": 93,
+  "VN": 69,
   "YE": 2,
-  "ZA": 27
+  "ZA": 28
  },
- "tested": 65022,
- "working": 53943,
- "ucretli_eklenen": 1448,
+ "tested": 102748,
+ "working": 51314,
+ "ucretli_eklenen": 630,
+ "ucretli_sinanan": 2404,
+ "ucretli_elenen": 1774,
  "ucretli_by_country": {
   "AE": 4,
   "AR": 2,
-  "AU": 5,
-  "BD": 2,
-  "BR": 58,
-  "CA": 3,
+  "BR": 17,
+  "CA": 1,
   "CL": 3,
-  "CN": 5,
-  "CO": 1,
+  "CN": 2,
   "CZ": 3,
-  "DE": 21,
-  "FR": 4,
-  "GB": 124,
-  "GR": 3,
-  "GT": 7,
-  "ID": 4,
+  "FR": 1,
+  "GB": 7,
+  "GR": 2,
+  "GT": 5,
+  "ID": 3,
   "IE": 1,
-  "INT": 1044,
-  "IT": 24,
-  "JP": 17,
+  "INT": 535,
   "MK": 2,
-  "MX": 6,
-  "MY": 2,
-  "NI": 10,
+  "MX": 4,
+  "NI": 6,
   "NL": 1,
-  "NZ": 4,
-  "PE": 2,
-  "PH": 4,
-  "PK": 1,
-  "PL": 5,
-  "PT": 3,
-  "QA": 34,
-  "SV": 4,
-  "TR": 1,
-  "US": 34
+  "NZ": 1,
+  "PE": 1,
+  "PL": 1,
+  "QA": 1,
+  "SV": 3,
+  "US": 24
  },
- "kurdish_found": 33,
- "kurdish_working": 30,
- "previous_loaded": 56080,
- "previous_survived": 54382,
- "previous_note": "kutudan 56080",
+ "kurdish_found": 30,
+ "kurdish_working": 28,
+ "previous_loaded": 55387,
+ "previous_survived": 50609,
+ "previous_note": "kutudan 55387",
  "output_groups": [
   "Bot"
  ],
@@ -509,104 +500,104 @@
   "filtrelenen": 0,
   "not": "0 korunan kayıt"
  },
- "elapsed_seconds": 1667.2,
+ "elapsed_seconds": 2316.0,
  "country_examples": [
   {
-   "hint": "uk-freeview.m3u",
-   "code": "GB",
-   "channel": "GREAT! Romance"
+   "hint": "streams/ru_bonustv.m3u",
+   "code": "RU",
+   "channel": "FON Music (1080p)"
   },
   {
-   "hint": "uk-freeview.m3u",
-   "code": "GB",
-   "channel": "GREAT! Movies"
+   "hint": "streams/ru_smotrim.m3u",
+   "code": "RU",
+   "channel": "FON Music (1080p)"
   },
   {
-   "hint": "uk-freeview.m3u",
-   "code": "GB",
-   "channel": "Pop"
+   "hint": "streams/ru_smotrim.m3u",
+   "code": "RU",
+   "channel": "Россия 1 (+1) (1080p)"
   },
   {
-   "hint": "aria+/Czech_Republic.m3u",
-   "code": "CZ",
-   "channel": "ČT sport Plus"
+   "hint": "streams/ru_smotrim.m3u",
+   "code": "RU",
+   "channel": "Россия 1 (+2) (1080p)"
   },
   {
-   "hint": "aria+/Czech_Republic.m3u",
-   "code": "CZ",
-   "channel": "TN Live"
+   "hint": "streams/ru_smotrim.m3u",
+   "code": "RU",
+   "channel": "Россия 1 (+3) (1080p)"
   },
   {
-   "hint": "aria+/Czech_Republic.m3u",
-   "code": "CZ",
-   "channel": "CANAL+ ACTION HD"
+   "hint": "streams/ru_tvteleport.m3u",
+   "code": "RU",
+   "channel": "Беларусь 24 (576p)"
   },
   {
-   "hint": "aria+/Czech_Republic.m3u",
-   "code": "CZ",
-   "channel": "CANAL+ SPORT"
+   "hint": "streams/ru_tvteleport.m3u",
+   "code": "RU",
+   "channel": "Жара TV (576p)"
   },
   {
-   "hint": "aria+/Czech_Republic.m3u",
-   "code": "CZ",
-   "channel": "CARTOON NETWORK"
+   "hint": "streams/ru_tvteleport.m3u",
+   "code": "RU",
+   "channel": "Кухня ТВ (576p)"
   },
   {
-   "hint": "aria+/Czech_Republic.m3u",
-   "code": "CZ",
-   "channel": "CINEMAX HD"
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "Sinema 1"
   },
   {
-   "hint": "aria+/Czech_Republic.m3u",
-   "code": "CZ",
-   "channel": "EPIC DRAMA HD CZ/HU/VO"
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "F SİNEMA"
   },
   {
-   "hint": "aria+/Czech_Republic.m3u",
-   "code": "CZ",
-   "channel": "FILM EUROPE HD"
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "DİGİNET CİNENA"
   },
   {
-   "hint": "aria+/Czech_Republic.m3u",
-   "code": "CZ",
-   "channel": "FILMBOX EXTRA HD"
+   "hint": "tr-tv.m3u",
+   "code": "TR",
+   "channel": "FİX TV"
   }
  ],
  "script_examples": [
   {
-   "name": "ABC News Albania Ⓣ",
-   "cc": "AL"
+   "name": "湖南爱晚",
+   "cc": "INT"
   },
   {
-   "name": "AlbKanale Music TV Ⓢ",
-   "cc": "AL"
+   "name": "湖南都市",
+   "cc": "INT"
   },
   {
-   "name": "Euronews Albania Ⓨ",
-   "cc": "AL"
+   "name": "湖南娱乐频道",
+   "cc": "INT"
   },
   {
-   "name": "News 24 Ⓢ",
-   "cc": "AL"
+   "name": "湖南经视",
+   "cc": "INT"
   },
   {
-   "name": "Top News Ⓣ",
-   "cc": "AL"
+   "name": "金鹰卡通",
+   "cc": "INT"
   },
   {
-   "name": "TV Apollon Ⓢ",
-   "cc": "AL"
+   "name": "湖南国际频道",
+   "cc": "INT"
   },
   {
-   "name": "TN Todo Noticias Ⓨ",
-   "cc": "AR"
+   "name": "湖南电视剧",
+   "cc": "INT"
   },
   {
-   "name": "Encuentro Ⓨ Ⓖ",
-   "cc": "AR"
+   "name": "长沙新闻频道",
+   "cc": "INT"
   }
  ],
  "posted_to_bin": true,
- "base_source": "kutu (Bot + kaldırılan gruplar ayıklandı)",
+ "base_source": "kutu (temel liste boş; Canlı TV/Radyo kullanıcı kararıyla kaldırıldı)",
  "note": "Sınama GitHub Actions koşucusundan yapıldı; coğrafi engelli yayınlar elenmiş olabilir."
 }
