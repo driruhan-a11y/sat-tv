@@ -22,7 +22,7 @@ jobs:
       # kurulacak harici bağımlılık yoktur.
 
       - name: Botu çalıştır
-        run: python bot.py
+        run: python haber-bot/bot.py
         # Bot, haberleri npoint kutusuna POST ile yazar:
         # https://api.npoint.io/7ad855829fd96abe0bef
         # (bot.py içindeki varsayılan; NPOINT_BIN değişkeni verilirse o geçer)
