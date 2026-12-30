@@ -1,0 +1,28 @@
+name: Haber Botu
+
+on:
+  schedule:
+    # 5 dakikada bir (kullanıcı kararı, 2026-12-30)
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  haberleri-guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # bot.py yalnız Python standart kütüphanesini kullanır;
+      # kurulacak harici bağımlılık yoktur.
+
+      - name: Botu çalıştır
+        run: python bot.py
+        # Bot, haberleri npoint kutusuna POST ile yazar:
+        # https://api.npoint.io/7ad855829fd96abe0bef
+        # (bot.py içindeki varsayılan; NPOINT_BIN değişkeni verilirse o geçer)
