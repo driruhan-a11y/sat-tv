@@ -19,17 +19,28 @@ Adres günlüklere de yazılmaz.
 Kural: kaynak adresleri probe.py / probe2.py / probe3.py ile tek tek
 GERÇEKTEN denenip çalışanlardan seçildi (2026-12-30). Çalışmayanlar
 RAPOR.md'de sebepleriyle yazılı.
+
+Resim büyütme (2026-12-30, TAN-SOLUK kanıtıyla eklendi): bazı
+kaynaklar beslemeye KÜÇÜK resim varyantı koyuyor (Yeniçağ 150x84,
+BBC 240x135, Milliyet 460x340, Hürriyet 620x350). Bot, resmi kutuya
+yazmadan önce doğrulanmış büyük varyantına yükseltir: önce adres
+deseninden aday üretir, tutmazsa haberin kendi sayfasındaki
+og:image'a düşer. Aday ölçülüp gerçekten büyük çıkmazsa eski adres
+korunur (bozuk/küçük resim yazılmaz). Yükseltilen resim yine haberin
+KENDİ resmidir; başka haberin resmi asla kullanılmaz.
 """
 import json
 import os
 import re
 import sys
+import threading
 import urllib.request
 import urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from urllib.parse import urljoin
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
@@ -324,6 +335,226 @@ def tekrarlari_ele(haberler):
     return tutulan, elenen
 
 
+# ------------------------------------------------------- resim büyütme
+BOYUT_ESIGI = 800          # bu genişliğin altı "küçük" sayılır (px)
+HEDEF_GENISLIK = 1280      # desenle büyütmede hedef genişlik
+RESIM_TIMEOUT = 15
+_boyut_cache = {}
+_boyut_kilit = threading.Lock()
+
+
+def _boyut_ipucu(url):
+    """Adresin içinde kodlu boyut varsa (genişlik, yükseklik) döndürür;
+    yükseklik bilinmiyorsa None gelir."""
+    m = re.search(r"Cw(\d+)h(\d+)", url)
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    m = re.search(r"/\d{2,3}/(\d{3,4})x(\d{3,4})/", url)
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    m = re.search(r"ichef\.bbci\.co\.uk/(?:ace/)?ws/(\d+)/", url)
+    if m:
+        return int(m.group(1)), None
+    m = re.search(r"[?&](?:width|w)=(\d+)", url)
+    if m:
+        return int(m.group(1)), None
+    return None
+
+
+def _boyut_coz(veri):
+    """Resmin ilk baytlarından (genişlik, yükseklik) çözer (PNG/JPEG/
+    WebP/GIF); çözemezse None."""
+    if len(veri) >= 24 and veri[:8] == b"\x89PNG\r\n\x1a\n":
+        return (int.from_bytes(veri[16:20], "big"),
+                int.from_bytes(veri[20:24], "big"))
+    if len(veri) >= 10 and veri[:6] in (b"GIF87a", b"GIF89a"):
+        return (int.from_bytes(veri[6:8], "little"),
+                int.from_bytes(veri[8:10], "little"))
+    if len(veri) >= 30 and veri[:4] == b"RIFF" and veri[8:12] == b"WEBP":
+        tur = veri[12:16]
+        if tur == b"VP8X":
+            return (int.from_bytes(veri[24:27], "little") + 1,
+                    int.from_bytes(veri[27:30], "little") + 1)
+        if tur == b"VP8L" and len(veri) >= 25:
+            b = int.from_bytes(veri[21:25], "little")
+            return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+        if tur == b"VP8 " and len(veri) >= 30:
+            return (int.from_bytes(veri[26:28], "little") & 0x3FFF,
+                    int.from_bytes(veri[28:30], "little") & 0x3FFF)
+    if len(veri) >= 4 and veri[:2] == b"\xff\xd8":  # JPEG: SOF ara
+        i = 2
+        while i + 9 < len(veri):
+            if veri[i] != 0xFF:
+                i += 1
+                continue
+            isaret = veri[i + 1]
+            if isaret in (0xC0, 0xC1, 0xC2):
+                return (int.from_bytes(veri[i + 7:i + 9], "big"),
+                        int.from_bytes(veri[i + 5:i + 7], "big"))
+            if isaret in (0xD8, 0xD9) or 0xD0 <= isaret <= 0xD7 \
+                    or isaret == 0x01:
+                i += 2
+                continue
+            boy = int.from_bytes(veri[i + 2:i + 4], "big")
+            if boy < 2:
+                return None
+            i += 2 + boy
+    return None
+
+
+def resim_boyutu(url):
+    """Adresteki resmin gerçek boyutunu, ilk baytlarını çekip ölçer.
+    Ölçemezse None. Sonuçlar adres başına önbelleklenir."""
+    with _boyut_kilit:
+        if url in _boyut_cache:
+            return _boyut_cache[url]
+    sonuc = None
+    try:
+        req = urllib.request.Request(
+            url, headers={"User-Agent": UA, "Accept": "image/*"})
+        with urllib.request.urlopen(req, timeout=RESIM_TIMEOUT) as r:
+            tip = r.headers.get_content_type() or ""
+            if r.status == 200 and tip.startswith("image/"):
+                veri = b""
+                while len(veri) < 262144:
+                    parc = r.read(32768)
+                    if not parc:
+                        break
+                    veri += parc
+                    sonuc = _boyut_coz(veri)
+                    if sonuc:
+                        break
+    except Exception:
+        sonuc = None
+    with _boyut_kilit:
+        _boyut_cache[url] = sonuc
+    return sonuc
+
+
+def _buyuk_adaylar(url):
+    """Adres deseninden büyük varyant adayları üretir. Adaylar
+    DOĞRULANMADAN kullanılmaz; her biri ölçülerek sınanır."""
+    adaylar = []
+
+    def ekle(a):
+        if a and a != url and a not in adaylar:
+            adaylar.append(a)
+
+    m = re.search(r"Cw(\d+)h(\d+)", url)            # rcman (Yeniçağ vb.)
+    if m:
+        w, h = int(m.group(1)), int(m.group(2))
+        if 0 < w < HEDEF_GENISLIK and h > 0:
+            nh = max(1, round(HEDEF_GENISLIK * h / w))
+            ekle(url[:m.start()] + f"Cw{HEDEF_GENISLIK}h{nh}"
+                 + url[m.end():])
+    m = re.search(r"(/\d{2,3}/)(\d{3,4})x(\d{3,4})(/)", url)
+    if m:                       # milimaj/hurimg biçimi: 0x0 = orijinal boy
+        ekle(url[:m.start()] + m.group(1) + "0x0" + m.group(4)
+             + url[m.end():])
+    if "ichef.bbci.co.uk" in url:                   # BBC ichef
+        ekle(re.sub(r"/ace/ws/\d+/", "/news/1200/", url))
+        ekle(re.sub(r"/ace/ws/\d+/", "/news/1024/", url))
+        ekle(re.sub(r"/ws/\d+/", "/ws/1024/", url))
+    m = re.search(r"-(\d+)xauto(\.[a-z0-9]+)$", url, re.I)
+    if m and int(m.group(1)) < HEDEF_GENISLIK:      # imgrosetta (Webtekno)
+        ekle(url[:m.start()] + f"-{HEDEF_GENISLIK}xauto" + m.group(2))
+    if re.search(r"[?&](?:width|w)=\d+", url):      # sorgu parametreleri
+        yeni = re.sub(r"([?&](?:width|w)=)\d+",
+                      r"\g<1>" + str(HEDEF_GENISLIK), url)
+        yeni = re.sub(r"([?&](?:height|h)=)\d+", r"\g<1>720", yeni)
+        ekle(yeni)
+    return adaylar
+
+
+def _og_resim(link):
+    """Haberin KENDİ sayfasındaki og:image adresi; bulamazsa ''.
+    (Google News yönlendirme linklerinde sayfa çekilmez.)"""
+    if not link or "news.google.com" in link:
+        return ""
+    try:
+        req = urllib.request.Request(
+            link, headers={"User-Agent": UA, "Accept": "text/html"})
+        with urllib.request.urlopen(req, timeout=RESIM_TIMEOUT) as r:
+            sayfa = r.read(600000).decode("utf-8", "ignore")
+    except Exception:
+        return ""
+    for desen in (
+            r'<meta[^>]+property=["\']og:image["\'][^>]+'
+            r'content=["\']([^"\']+)',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+'
+            r'property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+'
+            r'content=["\']([^"\']+)'):
+        m = re.search(desen, sayfa, re.I)
+        if m:
+            return urljoin(link, m.group(1).replace("&amp;", "&").strip())
+    return ""
+
+
+def _kabul(boyut, ow):
+    """Aday kabulü: eşik üstüyse ya da eskisinden ölçülebilir biçimde
+    büyükse. Doğrulanamayan/eskisinden büyük olduğu bilinmeyen aday
+    kabul edilmez."""
+    return bool(boyut) and (boyut[0] >= BOYUT_ESIGI
+                            or (ow is not None and boyut[0] > ow))
+
+
+def _resmi_yukselt(h):
+    """Tek haberin resmini doğrulanmış büyük varyanta yükseltir.
+    Dönüş (durum, bilgi): 'buyuk' zaten büyük, 'desen' desenle,
+    'og' og:image ile büyütüldü, 'kaldi' küçük kaldı, 'yok' resimsiz."""
+    url = h.get("resim") or ""
+    if not url:
+        return "yok", ""
+    ipucu = _boyut_ipucu(url)
+    if ipucu and ipucu[0] >= BOYUT_ESIGI:
+        return "buyuk", f"ipucu {ipucu[0]}px"
+    olcum = resim_boyutu(url)
+    ow = olcum[0] if olcum else (ipucu[0] if ipucu else None)
+    if ow is not None and ow >= BOYUT_ESIGI:
+        return "buyuk", f"{ow}px"
+    en_iyi = None  # (genişlik, adres, yol)
+    for aday in _buyuk_adaylar(url):
+        b = resim_boyutu(aday)
+        if _kabul(b, ow) and (en_iyi is None or b[0] > en_iyi[0]):
+            en_iyi = (b[0], aday, "desen")
+        if en_iyi and en_iyi[0] >= BOYUT_ESIGI:
+            break
+    if not en_iyi or en_iyi[0] < BOYUT_ESIGI:
+        og = _og_resim(h.get("link") or "")
+        if og and og != url:
+            b = resim_boyutu(og)
+            # Besleme adresi hiç ölçülemiyorsa (örn. Posta'nın bozuk,
+            # 404 dönen birleşik adresleri) haberin kendi sayfasının
+            # doğrulanmış og resmi, orta boy da olsa bozuk adrese
+            # yeğlenir; ölçülebilen küçük resimde bu gevşeme YOKTUR.
+            if b and (_kabul(b, ow) or (ow is None and b[0] >= 480)) \
+                    and (en_iyi is None or b[0] > en_iyi[0]):
+                en_iyi = (b[0], og, "og")
+    if en_iyi:
+        h["resim"] = en_iyi[1]
+        return en_iyi[2], f"{ow or '?'}->{en_iyi[0]}px"
+    return "kaldi", f"{ow or '?'}px (aday doğrulanamadı)"
+
+
+def resimleri_yukselt(haberler):
+    """Çıktı listesindeki küçük resimleri paralel yükseltir, özet basar."""
+    sayac = {"buyuk": 0, "desen": 0, "og": 0, "kaldi": 0, "yok": 0}
+    kalan = []
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        for h, (durum, bilgi) in zip(haberler,
+                                     ex.map(_resmi_yukselt, haberler)):
+            sayac[durum] += 1
+            if durum == "kaldi":
+                kalan.append(f"{h['kaynak']}: {bilgi} "
+                             f"{h['resim'][:90]}")
+    print(f"Resim büyütme: zaten büyük {sayac['buyuk']} | desenle "
+          f"{sayac['desen']} | og:image {sayac['og']} | küçük kaldı "
+          f"{sayac['kaldi']} | resimsiz {sayac['yok']}")
+    for o in kalan[:15]:
+        print("  küçük: " + o)
+
+
 def main():
     tum = []
     hatalar = []
@@ -348,6 +579,7 @@ def main():
     for h in tutulan:
         h.pop("_tarih", None)
         h.pop("_tokens", None)
+    resimleri_yukselt(tutulan)
     cikti = {
         "guncelleme": datetime.now(timezone.utc).isoformat(),
         "kaynak_sayisi": len(KAYNAKLAR),
