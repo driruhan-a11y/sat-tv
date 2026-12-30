@@ -11,9 +11,10 @@ bir kez alır; her haberin resmi YALNIZ kendi kaydından gelir.
 (npoint PUT'u 500 ile reddediyor; yazma yöntemi POST — 2026-12-30'da
 yerel koşuda kanıtlandı. İstek tarayıcı User-Agent'ı ile gider;
 varsayılan urllib imzası Cloudflare 403/1010 veriyor.)
-Kutu varsayılanı: https://api.npoint.io/7ad855829fd96abe0bef
-(NPOINT_BIN ortam değişkeni verilirse o üstün gelir; değişken tam
-adres ya da yalnız kutu kimliği olarak verilebilir).
+Kutu adresi kodda YAZMAZ: NPOINT_BIN ortam değişkeninden gelir
+(GitHub'da Actions secret olarak saklanır; kullanıcı kararı
+2026-12-30). Değişken tam adres ya da yalnız kutu kimliği olabilir.
+Adres günlüklere de yazılmaz.
 
 Kural: kaynak adresleri probe.py / probe2.py / probe3.py ile tek tek
 GERÇEKTEN denenip çalışanlardan seçildi (2026-12-30). Çalışmayanlar
@@ -363,8 +364,10 @@ def main():
         print("Hatalar:")
         for e in hatalar:
             print("  " + e[:160])
-    kutu = os.environ.get(
-        "NPOINT_BIN", "https://api.npoint.io/7ad855829fd96abe0bef").strip()
+    kutu = os.environ.get("NPOINT_BIN", "").strip()
+    if not kutu:
+        print("HATA: NPOINT_BIN tanımlı değil; kutuya yazılmadı.")
+        return 1
     if kutu:
         if not kutu.startswith("http"):
             kutu = f"https://api.npoint.io/{kutu}"
@@ -376,7 +379,7 @@ def main():
             method="POST")
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                print(f"Kutuya yazıldı: {kutu} (HTTP {r.status})")
+                print(f"Kutuya yazıldı (HTTP {r.status})")
         except Exception as e:
             print(f"Kutuya yazılamadı: {e}")
             return 1

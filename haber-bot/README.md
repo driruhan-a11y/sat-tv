@@ -18,8 +18,8 @@ kutuya yazan bot. Haber uygulaması haberleri bu kutudan okur.
 
 - GitHub Actions ile **5 dakikada bir** kendi kendine çalışır
   (`.github/workflows/haber-bot.yml`).
-- Topladığı haberleri npoint kutusuna POST ile yazar:
-  **https://api.npoint.io/7ad855829fd96abe0bef**
+- Topladığı haberleri npoint kutusuna POST ile yazar; kutu adresi
+  kodda yazmaz, GitHub Actions secret'ı (NPOINT_BIN) ile verilir.
 - Başka çıktı üretmez, depoya commit atmaz.
 - Yalnız Python standart kütüphanesini kullanır; kurulacak bağımlılık
   yoktur.
