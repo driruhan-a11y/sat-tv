@@ -1390,10 +1390,6 @@ def _first_target(playlist_text, base_url):
 
 
 SEG_MIN_BYTES = 4096         # ilk parçada aranan en küçük gerçek veri
-SEG_HEAD_BYTES = 1 << 16     # sıkılaştırma (2026-12-30 denemesi): ilk
-                             # parçada aranan veri 64 KB; parça bundan
-                             # küçükse tamamı gelmeli (bkz. _fetch_segment)
-SEG_FETCH_LIMIT = 1 << 18    # parça okuma üst sınırı (256 KB, eski değer)
 VOD_MAX_SECONDS = 7200       # ENDLIST'li listenin canlı sayılma eşiği
 
 
@@ -1413,44 +1409,6 @@ def _fetch_bytes(url, timeout, limit=1 << 18, byte_range=None):
             return exc.code, b""
     except Exception:
         return None, b""
-
-
-def _fetch_segment(url, timeout):
-    """İlk medya parçasını indirir; (kod, veri, tam_mi) döndürür.
-
-    Sıkılaştırma (2026-12-30 denemesi): sınama, parçadan gerçekten
-    yayın verisi aktığını görmeden geçmez. tam_mi, parçanın TAMAMI
-    elde edildiyse True olur:
-      - 206 + Content-Range: bildirilen toplamın hepsi geldiyse, ya da
-      - 200: gövde okuma sınırına (SEG_FETCH_LIMIT) ulaşmadan bittiyse
-        (akış sonu = parçanın sonu).
-    Toplam bilinmiyor ve veri SEG_HEAD_BYTES altında kaldıysa tam_mi
-    False kalır; çağıran o kanalı eler. Hata: (None, b'', False).
-    Kimlik başlıklarına dokunulmaz: istek eskisi gibi yalnız botun
-    kendi UA'sını ve Range başlığını taşır.
-    """
-    headers = {"User-Agent": UA,
-               "Range": "bytes=0-%d" % (SEG_FETCH_LIMIT - 1)}
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = resp.read(SEG_FETCH_LIMIT)
-            if resp.status == 206:
-                crange = ""
-                if resp.headers is not None:
-                    crange = resp.headers.get("Content-Range", "") or ""
-                m = re.match(r"bytes (\d+)-(\d+)/(\d+)", crange)
-                if m:
-                    return resp.status, data, len(data) >= int(m.group(3))
-                return resp.status, data, False
-            return resp.status, data, len(data) < SEG_FETCH_LIMIT
-    except urllib.error.HTTPError as exc:
-        try:
-            return exc.code, exc.read(SEG_FETCH_LIMIT), False
-        except Exception:
-            return exc.code, b"", False
-    except Exception:
-        return None, b"", False
 
 
 def _media_duration(playlist_text):
@@ -1486,11 +1444,9 @@ def test_stream(url):
       - #EXT-X-ENDLIST taşıyan ve toplam süresi kısa (<2 sa) liste
         VOD sayılır, elenir.
       - Parçaları ses dosyası (.aac/.mp3/.m4a) olan liste elenir.
-      - İlk medya parçası gerçekten iner; en az SEG_HEAD_BYTES
-        (64 KB) veri gelmeli, parça 64 KB'dan küçükse tamamı
-        gelmeli (sıkılaştırma, 2026-12-30 denemesi), TS ise senkron
-        baytı (0x47), MP4 parçası ise kutu imzası (ftyp/styp/sidx)
-        denetlenir.
+      - İlk medya parçası gerçekten iner; boyutu >= SEG_MIN_BYTES
+        olmalı, TS ise senkron baytı (0x47), MP4 parçası ise kutu
+        imzası (ftyp/styp/sidx) denetlenir.
     Düz akış: 200/206 + en az 1 KB veri; ID3 başlıklı (ses) elenir.
     """
     low = url.lower().split("?")[0]
@@ -1525,10 +1481,11 @@ def test_stream(url):
     seg_low = seg.lower().split("?")[0]
     if seg_low.endswith((".aac", ".mp3", ".m4a")):
         return False        # ses-only yayın (radyo)
-    code, data, seg_complete = _fetch_segment(seg, SEG_TIMEOUT)
+    code, data = _fetch_bytes(seg, SEG_TIMEOUT, limit=1 << 18,
+                              byte_range="bytes=0-262143")
     if code not in (200, 206):
         return False
-    if len(data) < SEG_HEAD_BYTES and not seg_complete:
+    if len(data) < SEG_MIN_BYTES:
         return False
     if seg_low.endswith(".ts"):
         if data[0:1] != b"\x47":
