@@ -1,6 +1,14 @@
 {
  "lists": [
   {
+   "name": "Turk",
+   "url": "https://raw.githubusercontent.com/cehri50/benim-m3u8/refs/heads/main/kanallar6_worker.m3u8"
+  },
+  {
+   "name": "Kurd",
+   "url": "https://redin14.github.io/kurdish-tv-playlist/playlist.m3u"
+  },
+  {
    "name": "Rakuten",
    "url": "https://raw.githubusercontent.com/BuddyChewChew/RakutenTV/main/playlist.m3u"
   },
@@ -9,20 +17,12 @@
    "url": "https://raw.githubusercontent.com/BuddyChewChew/pluto/refs/heads/main/pluto_us.m3u"
   },
   {
-   "name": "Kurd",
-   "url": "https://redin14.github.io/kurdish-tv-playlist/playlist.m3u"
-  },
-  {
    "name": "Lg",
    "url": "https://raw.githubusercontent.com/BuddyChewChew/fast-channels/refs/heads/main/lg/lg-channels.m3u"
   },
   {
    "name": "Tubi",
    "url": "https://raw.githubusercontent.com/BuddyChewChew/Tubi/refs/heads/main/tubi_playlist.m3u"
-  },
-  {
-   "name": "Turk",
-   "url": "https://raw.githubusercontent.com/cehri50/benim-m3u8/refs/heads/main/kanallar6_worker.m3u8"
   }
  ]
 }
